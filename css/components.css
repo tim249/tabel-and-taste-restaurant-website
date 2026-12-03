@@ -141,6 +141,14 @@
   min-height: 170px
 }
 
+.gal .gallery-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain
+}
+
 .gal .wide {
   grid-column: span 2
 }

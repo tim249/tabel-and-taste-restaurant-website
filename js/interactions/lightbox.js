@@ -12,8 +12,8 @@
   let currentIndex = 0;
 
   function photoUrl(element) {
-    const match = /url\(["']?(.*?)["']?\)/.exec(element.style.backgroundImage || '');
-    return match ? match[1] : '';
+    const image = element.querySelector('.gallery-photo');
+    return image ? image.currentSrc || image.src : '';
   }
 
   function showPhoto(index) {

@@ -14,6 +14,9 @@ function gallery() {
     const gradient = PHOTO_GRADIENTS[index % PHOTO_GRADIENTS.length];
     const wide = position % 5 === 0 ? ' wide' : '';
     const label = url ? '' : PHOTO_LABELS[index % PHOTO_LABELS.length];
+    const image = url
+      ? `<img class="gallery-photo" src="${E(url)}" alt="Gallery photo ${index + 1}" loading="lazy">`
+      : '';
     const controls = admin ? `
       <div class="ov">
         <label class="btn sm">${url ? 'Replace' : 'Upload'}
@@ -22,8 +25,8 @@ function gallery() {
         <button class="btn sm ghost" data-gr="${index}">Remove</button>
       </div>` : '';
 
-    return `<div class="ph ${gradient}${wide}" style="${photoStyle(url)}">
-      ${label}${controls}
+    return `<div class="ph ${gradient}${wide}">
+      ${image}${label}${controls}
     </div>`;
   }).join('');
 

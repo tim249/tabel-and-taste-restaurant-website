@@ -57,9 +57,3 @@ function num(price) {
   const digits = String(price || '').replace(/[^\d.]/g, '');
   return digits ? parseFloat(digits) : null;
 }
-
-function photoStyle(url) {
-  if (!url) return '';
-  const safeUrl = E(url).replace(/'/g, '%27');
-  return `background-image:url('${safeUrl}');background-position:center;background-repeat:no-repeat;background-size:contain`;
-}
