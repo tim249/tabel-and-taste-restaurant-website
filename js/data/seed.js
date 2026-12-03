@@ -18,21 +18,21 @@ const SEED = {
      "name": "Classic breakfast plate",
      "desc": "Eggs, sausage, toast and fresh fruit",
      "price": "",
-     "img": ""
+     "img": "assets/images/Classic breakfast plate.jpg"
     },
     {
      "id": "s2",
      "name": "Pancake stack",
      "desc": "Honey, banana and cream",
      "price": "",
-     "img": ""
+     "img": "assets/images/Pancake stack.jpg"
     },
     {
      "id": "s3",
      "name": "Chapati & eggs",
      "desc": "Rolled fresh, served warm",
      "price": "",
-     "img": ""
+     "img": "assets/images/Chapati & eggs.jpg"
     }
    ]
   },
@@ -45,21 +45,21 @@ const SEED = {
      "name": "Grilled chicken plate",
      "desc": "Seasoned rice and kachumbari",
      "price": "",
-     "img": ""
+     "img": "assets/images/Grilled chicken plate.jpg"
     },
     {
      "id": "s5",
      "name": "Local buffet",
      "desc": "Matoke, beans, greens and stew",
      "price": "",
-     "img": ""
+     "img": "assets/images/Local buffet.jpg"
     },
     {
      "id": "s6",
      "name": "Garden salad bowl",
      "desc": "Seasonal vegetables and house dressing",
      "price": "",
-     "img": ""
+     "img": "assets/images/Garden salad bowl.jpg"
     }
    ]
   },
@@ -71,21 +71,21 @@ const SEED = {
      "name": "Fresh fruit platter",
      "desc": "Pineapple, watermelon, mango, passion fruit",
      "price": "",
-     "img": ""
+     "img": "assets/images/Fresh fruit platter.jpg"
     },
     {
      "id": "s8",
      "name": "Fruit cups",
      "desc": "Individual servings for events",
      "price": "",
-     "img": ""
+     "img": "assets/images/Fruit cups.jpg"
     },
     {
      "id": "s9",
      "name": "Smoothies",
      "desc": "Blended to order",
      "price": "",
-     "img": ""
+     "img": "assets/images/Smoothies.jpg"
     }
    ]
   },
@@ -97,21 +97,21 @@ const SEED = {
      "name": "Samosas",
      "desc": "Beef or vegetable",
      "price": "",
-     "img": ""
+     "img": "assets/images/Samosas.jpg"
     },
     {
      "id": "s11",
      "name": "Mini sandwiches",
      "desc": "Finger-food trays",
      "price": "",
-     "img": ""
+     "img": "assets/images/Mini sandwiches.jpg"
     },
     {
      "id": "s12",
      "name": "Spring rolls",
      "desc": "Crisp with sweet chili dip",
      "price": "",
-     "img": ""
+     "img": "assets/images/Spring rolls.jpg"
     }
    ]
   },
@@ -123,21 +123,21 @@ const SEED = {
      "name": "Spiced tea",
      "desc": "Ginger and cardamom",
      "price": "",
-     "img": ""
+     "img": "assets/images/Spiced tea.jpg"
     },
     {
      "id": "s14",
      "name": "Afternoon tea set",
      "desc": "Tea with pastries",
      "price": "",
-     "img": ""
+     "img": "assets/images/Afternoon tea set.jpg"
     },
     {
      "id": "s15",
      "name": "Coffee & herbal",
      "desc": "Hot or iced",
      "price": "",
-     "img": ""
+     "img": "assets/images/Coffee & herbal.jpg"
     }
    ]
   },
@@ -149,21 +149,21 @@ const SEED = {
      "name": "Celebration cake",
      "desc": "Custom made",
      "price": "",
-     "img": ""
+     "img": "assets/images/Celebration cake.jpg"
     },
     {
      "id": "s17",
      "name": "Cupcakes & cookies",
      "desc": "By the dozen",
      "price": "",
-     "img": ""
+     "img": "assets/images/Cupcakes & cookies.jpg"
     },
     {
      "id": "s18",
      "name": "Fruit tarts",
      "desc": "Light custard and berries",
      "price": "",
-     "img": ""
+     "img": "assets/images/Fruit tarts.jpg"
     }
    ]
   },
@@ -175,21 +175,21 @@ const SEED = {
      "name": "Dinner buffet",
      "desc": "Rotating mains and sides",
      "price": "",
-     "img": ""
+     "img": "assets/images/Dinner buffet.jpg"
     },
     {
      "id": "s20",
      "name": "Grill & BBQ",
      "desc": "Perfect for outdoor events",
      "price": "",
-     "img": ""
+     "img": "assets/images/Grill & BBQ.jpg"
     },
     {
      "id": "s21",
      "name": "Custom menus",
      "desc": "Tell us your idea",
      "price": "",
-     "img": ""
+     "img": "assets/images/Custom menus.jpg"
     }
    ]
   }
@@ -203,14 +203,13 @@ const SEED = {
   "ig": "https://www.instagram.com/",
   "gg": "https://www.google.com/maps",
   "video": "assets/video/table-and-taste-chef-hero.mp4",
-  "hero": "",
+  "hero": "assets/images/hero.jpg",
   "gal": [
-   "",
-   "",
-   "",
-   "",
-   "",
-   ""
+   "assets/images/1.jpg",
+   "assets/images/2.jpg",
+   "assets/images/3.jpg",
+   "assets/images/5.jpg",
+   "assets/images/6.jpg"
   ]
  },
  "pastries": [

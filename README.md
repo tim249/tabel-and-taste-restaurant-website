@@ -2,6 +2,15 @@
 
 A small restaurant website built with HTML, CSS and plain JavaScript. Open `index.html` in a browser to use it.
 
+## Host on GitHub Pages
+
+1. In the GitHub repository, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to the `main` branch (or run **Deploy to GitHub Pages** from the **Actions** tab).
+4. When the workflow completes, open the Pages URL shown in the workflow deployment. It will be `https://tim249.github.io/tabel-and-taste-restaurant-website/` for this repository.
+
+The workflow publishes the repository root as a static site; no build step is needed.
+
 ## Main features
 
 - Menu categories, search, ordering and an editable admin view.
@@ -34,4 +43,4 @@ Scripts are classic browser scripts, loaded in order at the bottom of `index.htm
 
 Add `?admin` to the page address to open the demo admin sign-in. The demo passcode is in `js/config/config.js`; it is visible in source and is not secure.
 
-Changes are stored in the current browser only. Orders and enquiries open WhatsApp or email; they are not saved by the website.
+Admin changes are stored in the current browser only. To publish photos for every visitor, add them to `assets/images/` and reference them in `js/data/seed.js`. Orders and enquiries open WhatsApp or email; they are not saved by the website.
