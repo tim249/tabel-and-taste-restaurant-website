@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Table &amp; Taste | Greek pastries, restaurant and catering</title>
+    <meta name="color-scheme" content="light dark">
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          theme = localStorage.getItem("theme") ||
+            (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        } catch (error) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/interactions.css">
+    <link rel="stylesheet" href="css/guide-catering.css">
+    <link rel="stylesheet" href="css/templates.css">
+    <link rel="stylesheet" href="css/theme.css">
+  </head>
+  <body>
+    <div id="bar" aria-hidden="true"></div>
+
+    <header id="hdr">
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a class="logo" href="#top" id="lg">Table<span>&amp;</span>Taste</a>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#catering">Catering</a></li>
+            <li><a href="#pastries">Pastries</a></li>
+            <li><a href="#values">Values</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+          <span class="navbtns">
+            <button class="btn sm ghost theme-toggle" id="themeB" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+              <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+            </button>
+            <button class="btn sm ghost" id="admB" style="display:none">Admin</button>
+            <button class="btn sm" id="cartB" style="display:none">Order <span id="cc">0</span></button>
+            <button class="btn sm" data-sample>Free sample</button>
+          </span>
+        </nav>
+      </div>
+    </header>
+
+    <div id="gate">
+      <video id="gv" autoplay muted loop playsinline poster="assets/images/welcome-poster.jpg"></video>
+      <div class="gb">
+        <div class="eyebrow" style="color:#ffd9b8">Welcome</div>
+        <h1 id="gn">Table &amp; Taste</h1>
+        <p>Order online or order at your table. Tell us a little about you to start.</p>
+        <div class="gm">
+          <button class="btn" id="m1">Online order</button>
+          <button class="btn ghost" id="m2">At the restaurant</button>
+        </div>
+        <input id="gnm" placeholder="Your name">
+        <input id="gph" placeholder="Phone number">
+        <input id="gtb" placeholder="Table number" style="display:none">
+        <div id="gerr"></div>
+        <button class="btn" id="gok" style="width:100%">Continue to menu</button>
+        <p style="margin:14px 0 0">
+          <a href="#" id="gbr">Just browse the menu</a>
+          <a href="#" id="gad" style="display:none;margin-left:14px">Enter as admin</a>
+        </p>
+      </div>
+    </div>
+
+    <div id="drw">
+      <div class="dh">
+        <h3>Your order</h3>
+        <button class="btn sm ghost" id="dx">Close</button>
+      </div>
+      <div id="dl"></div>
+      <div id="df"></div>
+    </div>
+
+    <div id="set">
+      <div class="sb">
+        <div class="dh">
+          <h3>Admin settings</h3>
+          <button class="btn sm" id="sx">Done</button>
+        </div>
+        <div id="sf"></div>
+      </div>
+    </div>
+
+    <dialog id="sampleD" aria-labelledby="sampleT">
+      <form method="dialog" id="sampleF">
+        <div class="dh">
+          <h3 id="sampleT">Order a free sample</h3>
+          <button type="button" class="btn sm ghost" id="sClose">Close</button>
+        </div>
+        <label>Your name<input id="sn" autocomplete="name"></label>
+        <label>Phone<input id="sp" autocomplete="tel"></label>
+        <label>Delivery address<input id="sa" autocomplete="street-address"></label>
+        <label>Which pastry would you like to try?<select id="sx2"></select></label>
+        <div id="sErr" role="alert"></div>
+        <div class="row">
+          <button type="button" class="btn" id="sW">Send on WhatsApp</button>
+          <button type="button" class="btn ghost" id="sE">Send by email</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="custom-plate-dialog" id="customPlateDialog" aria-labelledby="customPlateTitle">
+      <div class="dh">
+        <div>
+          <div class="eyebrow" id="customPlateEyebrow">Build your plate</div>
+          <h3 id="customPlateTitle">Customize your plate</h3>
+        </div>
+        <button type="button" class="btn sm ghost" id="customPlateClose">Close</button>
+      </div>
+      <p id="customPlateDescription">Choose any items you would like on your plate.</p>
+      <div class="custom-plate-builder">
+        <div class="plate-choices">
+          <div class="custom-options" id="customPlateOptions"></div>
+          <label class="custom-plate-note" id="customPlateNoteWrap" hidden>
+            What would you like on your plate?
+            <textarea id="customPlateNote" rows="3" placeholder="List your preferred dishes and sides"></textarea>
+          </label>
+        </div>
+        <section class="plate-preview" aria-label="Live plate preview">
+          <div class="plate-preview-head">
+            <span class="eyebrow">Live preview</span>
+            <span class="preview-status" id="customPlateStatus">Empty plate</span>
+          </div>
+          <div class="plate-art" id="customPlateArt" aria-hidden="true"></div>
+          <p class="plate-summary" id="customPlateSummary">Choose items to build your plate.</p>
+          <p class="plate-assistant" id="customPlateTip">Plate assistant: pick an item and I will suggest a balanced pairing.</p>
+        </section>
+      </div>
+      <p class="custom-plate-error" id="customPlateError" role="alert" aria-live="polite"></p>
+      <button type="button" class="btn" id="customPlateAdd">Add plate to order</button>
+    </dialog>
+
+    <main id="top">
+      <section class="stack hero-s" id="home">
+        <video id="heroVideo" class="hero-video" muted loop playsinline poster="assets/images/welcome-poster.jpg" aria-hidden="true"></video>
+        <div class="wrap hero">
+          <div>
+            <div class="eyebrow">Greek pastries, restaurant and catering</div>
+            <h1 class="fill">Fresh pastries, shipped to your door.</h1>
+            <p>Hand-made Greek pastries, sent straight to your home. Or sit down with us for breakfast, lunch and tea, or let us cater your event.</p>
+            <div class="cta">
+              <button class="btn" data-sample>Order a free sample</button>
+              <a class="btn ghost" href="#menu">See the menu</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stack tone-white" id="services">
+        <div class="wrap">
+          <div class="head rv">
+            <div class="eyebrow">What we do</div>
+            <h2 class="fill">Three ways to enjoy us</h2>
+            <p>Pastries at your door, a table at our restaurant, or a full spread at your event.</p>
+          </div>
+          <div class="cards">
+            <div class="card rv">
+              <h3>Pastries delivered</h3>
+              <p>Made fresh and shipped directly to your home.</p>
+              <ul><li>Free sample to start</li><li>Gift boxes on request</li></ul>
+            </div>
+            <div class="card rv">
+              <h3>Indoor dining</h3>
+              <p>Relax in our dining space or host your event with us.</p>
+              <ul><li>Breakfast, lunch and tea</li><li>Private tables on request</li></ul>
+            </div>
+            <div class="card rv">
+              <h3>Outdoor catering</h3>
+              <p>We cook, set up and serve at your location.</p>
+              <ul><li>Weddings, parties, corporate events</li><li>Setup and cleanup included</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catering-section" id="catering">
+        <div class="wrap catering-layout">
+          <div class="catering-copy">
+            <div class="eyebrow">Outdoor catering</div>
+            <h2 class="fill">Your event, served with care</h2>
+            <p>We cook, set up and serve at your location, with cleanup included. Tell us about your gathering and we will help shape a menu for it.</p>
+            <ul class="catering-features">
+              <li>
+                <span>01</span>
+                <div><b>Made for your gathering</b><small>Share the event type, date and guest count.</small></div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><b>Set up and service</b><small>We bring the food and serve at your location.</small></div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><b>Cleanup included</b><small>Enjoy your guests while we take care of the finish.</small></div>
+              </li>
+            </ul>
+          </div>
+          <form class="catering-planner" id="cateringPlanner">
+            <div class="planner-heading">
+              <div>
+                <div class="eyebrow">Start planning</div>
+                <h3>Build your event request</h3>
+              </div>
+              <span class="quote-tag">Custom quote</span>
+            </div>
+            <label>What are you planning?
+              <select id="eventType">
+                <option>Wedding</option>
+                <option>Party or celebration</option>
+                <option>Corporate event</option>
+                <option>Other event</option>
+              </select>
+            </label>
+            <div class="planner-row">
+              <label>Event date<input id="eventDate" type="date"></label>
+              <label>Guests
+                <input id="eventGuests" type="number" min="1" step="1" value="60">
+                <small id="guestCount">60 guests</small>
+              </label>
+            </div>
+            <label>Event location<input id="eventLocation" placeholder="Town or venue"></label>
+            <button class="btn" type="submit">Continue to enquiry</button>
+            <p class="planner-note">No fixed packages or prices. We will prepare a quote around your event.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="stack tone-honey" id="pastries">
+        <div class="wrap">
+          <div class="head rv">
+            <div class="eyebrow">Our pastries</div>
+            <h2 class="fill">Made by hand, sent with care</h2>
+            <p>Pick a favorite and we will send you a free sample.</p>
+          </div>
+          <div class="pgrid" id="pgrid"></div>
+        </div>
+      </section>
+
+      <section class="stack tone-rose" id="values">
+        <div class="wrap">
+          <div class="head rv">
+            <div class="eyebrow">Our values</div>
+            <h2 class="fill">Pure, simple, welcoming</h2>
+          </div>
+          <div class="cards">
+            <div class="card rv">
+              <h3>Made with care</h3>
+              <p>Every pastry is shaped and baked by hand, with attention to the small details.</p>
+            </div>
+            <div class="card rv">
+              <h3>Honest ingredients</h3>
+              <p>Butter, honey, nuts and time. Nothing we would not serve at our own table.</p>
+            </div>
+            <div class="card rv">
+              <h3>Always welcoming</h3>
+              <p>Whether it arrives at your door or you sit with us, you are treated like a guest.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tone-soft" id="menu">
+        <div class="wrap">
+          <div class="head">
+            <div class="eyebrow">Menu</div>
+            <h2>Something for every hour</h2>
+            <p>Fresh, made to order, for the restaurant or your event.</p>
+          </div>
+          <div class="adm" id="adm">
+            <span>Admin mode: changes save automatically on this device.</span>
+            <button class="btn sm ghost" id="addC">+ Category</button>
+            <button class="btn sm ghost" id="renC">Rename</button>
+            <button class="btn sm ghost red" id="delC">Delete category</button>
+            <button class="btn sm" id="addI">+ Add dish</button>
+          </div>
+          <div class="ed" id="ed"></div>
+          <div class="tabs" role="tablist" id="tabs"></div>
+          <div id="plateFeature"></div>
+          <label class="srch">Search this category
+            <input id="q" type="search" placeholder="Type a dish name">
+          </label>
+          <div class="items" id="items"></div>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="wrap">
+          <div class="head">
+            <div class="eyebrow">Gallery</div>
+            <h2>A taste of our tables</h2>
+            <p>Photos are shown in full; select one only if you want a closer look.</p>
+          </div>
+          <div class="gal" id="gal"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="tone-soft">
+        <div class="wrap contact">
+          <div>
+            <div class="head">
+              <div class="eyebrow">Get in touch</div>
+              <h2>Plan your meal or event</h2>
+              <p>Tell us what you need and we will reply with a quote.</p>
+            </div>
+            <p id="ct"></p>
+            <div class="social">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener" id="fb">Facebook</a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener" id="ig">Instagram</a>
+              <a href="https://www.google.com/maps" target="_blank" rel="noopener" id="gg">Google reviews &amp; map</a>
+            </div>
+          </div>
+          <div class="card">
+            <label>Your name<input id="n" placeholder="Full name"></label>
+            <label>Service
+              <select id="s">
+                <option>Dining at the restaurant</option>
+                <option>Indoor catering</option>
+                <option>Outdoor / event catering</option>
+                <option>Pastry delivery</option>
+              </select>
+            </label>
+            <label>Event date &amp; guests<input id="d" placeholder="e.g. 20 Nov, 60 guests"></label>
+            <label>Message<textarea id="m" rows="3" placeholder="What would you like us to serve?"></textarea></label>
+            <button class="btn" id="send">Send enquiry</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span id="ft"></span>
+        <span>Pastries · Restaurant · Catering</span>
+      </div>
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <aside class="site-guide" id="siteGuide" aria-label="Website guide">
+      <div class="guide-bubble" id="guideBubble" role="status" aria-live="polite">
+        <p class="guide-message" id="guideMessage">Hi, I can show you around Table &amp; Taste. Want a quick tour?</p>
+        <p class="guide-progress" id="guideProgress" hidden></p>
+        <div class="guide-actions" id="guideWelcomeActions">
+          <button class="btn sm" id="guideStart" type="button">Take a quick tour</button>
+          <button class="btn sm ghost" id="guideAsk" type="button">Ask a question</button>
+          <button class="btn sm ghost" id="guideDismiss" type="button">Maybe later</button>
+        </div>
+        <div class="guide-actions" id="guideTourActions" hidden>
+          <button class="btn sm ghost" id="guidePrevious" type="button">Back</button>
+          <button class="btn sm" id="guideNext" type="button">Next</button>
+          <button class="btn sm ghost" id="guideEnd" type="button">Close tour</button>
+        </div>
+        <div class="guide-chat" id="guideChat" hidden>
+          <div class="guide-replies" id="guideReplies" aria-live="polite"></div>
+          <form id="guideChatForm">
+            <label class="screen-reader-only" for="guideChatInput">Ask the site guide</label>
+            <input id="guideChatInput" autocomplete="off" placeholder="Ask about the menu or catering">
+            <button class="btn sm" type="submit">Send</button>
+          </form>
+          <button class="guide-chat-tour" id="guideChatTour" type="button">Show me around</button>
+        </div>
+      </div>
+      <button class="guide-avatar" id="guideToggle" type="button" aria-label="Open the Table &amp; Taste guide" aria-expanded="true">
+        <svg viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+          <circle cx="36" cy="36" r="34" fill="#f3e6d5"/>
+          <path d="M12 68c2-15 11-22 24-22s22 7 24 22" fill="#667454"/>
+          <path d="M25 48h22l-3 20H28z" fill="#a34732"/>
+          <circle cx="36" cy="30" r="17" fill="#e7b28d"/>
+          <path d="M19 29c0-15 8-22 18-22 10 0 17 8 17 19-4-2-7-5-9-9-5 6-14 9-26 9z" fill="#302722"/>
+          <ellipse class="guide-eye" cx="30" cy="31" rx="1.6" ry="2.2" fill="#302722"/>
+          <ellipse class="guide-eye" cx="42" cy="31" rx="1.6" ry="2.2" fill="#302722"/>
+          <path d="M31 39c3 3 7 3 10 0" fill="none" stroke="#854632" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </aside>
+
+    <script src="js/config/config.js"></script>
+    <script src="js/data/seed.js"></script>
+    <script src="js/services/store.js"></script>
+    <script src="js/core/helpers.js"></script>
+    <script src="js/modules/theme.js"></script>
+    <script src="js/modules/site.js"></script>
+    <script src="js/modules/menu.js"></script>
+    <script src="js/modules/gallery.js"></script>
+    <script src="js/modules/welcome.js"></script>
+    <script src="js/modules/cart.js"></script>
+    <script src="js/modules/custom-plate.js"></script>
+    <script src="js/modules/admin.js"></script>
+    <script src="js/modules/enquiry.js"></script>
+    <script src="js/interactions/scroll.js"></script>
+    <script src="js/interactions/products.js"></script>
+    <script src="js/interactions/sample.js"></script>
+    <script src="js/interactions/lightbox.js"></script>
+    <script src="js/interactions/menu-search.js"></script>
+    <script src="js/modules/catering-planner.js"></script>
+    <script src="js/interactions/site-guide.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
